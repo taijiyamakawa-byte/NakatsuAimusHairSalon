@@ -1,0 +1,179 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>Nakatsu Aimu - Hair Coloring and Styling</title>
+	<link rel="stylesheet" href="css/style.css" type="text/css">
+	<style>
+		#body > ul > li:hover {
+			transform: scale(1.05);
+			transition: 0.3s;
+		}
+		#finder {
+			background: #f3e3ff;
+			border: 2px solid #9b59b6;
+			border-radius: 10px;
+			text-align: center;
+			padding: 20px;
+			margin-bottom: 20px;
+		}
+		
+				#result {
+			font-weight: bold;
+			font-size: 18px;
+		}
+
+		#header .logo a {
+			font-size: 26px !important;
+			line-height: 1.1;
+			text-align: center;
+			padding: 10px;
+			white-space: nowrap;
+		}
+			#body > ul > li img {
+			width: 100%;
+			height: 220px;
+			object-fit: cover;
+			object-position: top;
+			display: block;
+		}
+						#header .article img {
+			height: 320px;
+			width: auto;
+			float: none;
+		}
+		#header .article {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 40px;
+		}
+		#header .article h1 {
+			position: static;
+			margin: 0;
+			width: auto;
+		}
+	</style>
+</head>
+<body>
+	<p style="text-align:center; font-size:16px; margin:10px;">
+  Original template:
+  <a href="https://www.freewebsitetemplates.com/preview/hairstylesalon/index.html">ZiZurz Hair Salon template (freewebsitetemplates.com)</a>
+</p>
+<div id="header">
+		<div class="section">
+			<div class="logo">
+				<a href="index.html">Nakatsu Aimu</a>
+			</div>
+			<ul>
+				<li class="selected">
+					<a href="index.html">home</a>
+				</li>
+				<li>
+					<a href="about.html">about me</a>
+				</li>
+				<li>
+					<a href="hairstyle.html">hairstyles</a>
+				</li>
+				<li>
+					<a href="contact.html">contact</a>
+				</li>
+			</ul>
+		</div>
+		<div class="article">
+			<img src="images/hairstyle21.jpg" alt="Hairstyle by Aimu">
+			<h1>Aimu's Hair Coloring and Styling</h1>
+		</div>
+	</div>
+	<div id="body">
+
+		
+
+		<div id="finder">
+			<h3>Find your hairstyle</h3>
+			<p>Pick your hair length and the occasion:</p>
+			<select id="length">
+				<option value="short">Short hair</option>
+				<option value="medium">Medium hair</option>
+				<option value="long">Long hair</option>
+			</select>
+			<select id="occasion">
+				<option value="daily">Everyday</option>
+				<option value="party">Party</option>
+				<option value="wedding">Wedding</option>
+			</select>
+			<button onclick="suggestStyle()">Suggest a style</button>
+			<p id="result"></p>
+		</div>
+
+		<ul>
+			<li>
+				<a href="hairstyle.html"><img src="images/hairstyle17.jpg" alt="Hair color example"></a>
+				<b>best hair colors</b>
+				<p>
+Any color that you prefer is the best hair color! Mind you, bleaching can damage your hair so notify of past bleaches prior to appointment		</p>
+			</li>
+			<li>
+				<a href="hairstyle.html"><img src="images/hairstyle18.jpg" alt="Featured hairstyle"></a>
+				<b>pastel colors</b>
+				<p>
+Soft lavender on a short, layered cut makes a fun, eye-catching look. Pastel shades need lighter hair first, so book extra time for bleaching and toning.				</p>
+			</li>
+			<li>
+				<a href="hairstyle.html"><img src="images/hairstyle19.jpg" alt="Hair care"></a>
+				<b>everyday waves</b>
+				<p>
+Loose waves with a simple hair clip are an easy style for every day. A gentle shampoo and heat protection keep the waves soft and shiny.				</p>
+			</li>
+			<li>
+				<a href="hairstyle.html"><img src="images/hairstyle20.jpg" alt="Our stylist"></a>
+				<b>short and curly</b>
+				<p>
+A short curly bob with bangs adds volume and frames your face. Tell me the look you want, and she will shape it to suit you.				</p>
+			</li>
+		</ul>
+		
+	</div>
+	<div id="footer">
+		<div>
+			
+			<p>
+				&copy; 2026 | [24319067] [Taiji Yamakawa]
+			</p>
+			
+		</div>
+	</div>
+
+	<script>
+		// Welcome message (changes with the time of day)
+		var hour = new Date().getHours();
+		var greeting;
+		if (hour < 12) {
+			greeting = "Good morning";
+		} else if (hour < 18) {
+			greeting = "Good afternoon";
+		} else {
+			greeting = "Good evening";
+		}
+		var now = new Date();
+var minutes = now.getMinutes();
+if (minutes < 10) {
+    minutes = "0" + minutes;
+}
+window.onload = function () {
+alert(greeting + "! Welcome to Aimu's Hair Coloring and Styling. (The time is " + now.getHours() + ":" + minutes + " now)");
+	};
+	// My own function: suggests a hairstyle from the user's choices
+		function suggestStyle() {
+			var length = document.getElementById("length").value;
+			var occasion = document.getElementById("occasion").value;
+			var ideas = {
+				short:  { daily: "short and curly", party: " pixie cut", wedding: "short curls with a hair clip" },
+				medium: { daily: "soft layers", party: "loose waves", wedding: "a low chignon" },
+				long:   { daily: "everyday waves", party: "a high ponytail with curls", wedding: "an elegant updo" }
+			};
+			document.getElementById("result").textContent = "i suggest: " + ideas[length][occasion];
+		}
+	</script>
+</body>
+</html>
